@@ -140,7 +140,14 @@ document.addEventListener("DOMContentLoaded", () => {
       const servico = button.dataset.service;
 
       if (serviceSelect) {
-        serviceSelect.value = servico;
+        const opcao = Array.from(serviceSelect.options).find(
+          option => option.value === servico ||
+          option.textContent.trim() === servico
+        );
+
+        if (opcao) {
+          serviceSelect.value = opcao.value;
+        }
       }
 
       if (quoteSection) {
@@ -167,12 +174,16 @@ document.addEventListener("DOMContentLoaded", () => {
       event.preventDefault();
 
       const nome = document.getElementById("nome").value.trim();
-      const telefoneCliente = document.getElementById("telefoneCliente").value.trim();
+      const telefoneCliente =
+        document.getElementById("telefoneCliente").value.trim();
       const servico = document.getElementById("servico").value;
       const dataEvento = document.getElementById("dataEvento").value;
-      const localEvento = document.getElementById("localEvento").value.trim();
-      const tipoCobertura = document.getElementById("tipoCobertura").value;
-      const detalhes = document.getElementById("detalhes").value.trim();
+      const localEvento =
+        document.getElementById("localEvento").value.trim();
+      const tipoCobertura =
+        document.getElementById("tipoCobertura").value;
+      const detalhes =
+        document.getElementById("detalhes").value.trim();
 
       if (!nome || !servico) {
         alert("Por favor, preencha seu nome e selecione o serviço desejado.");
@@ -183,7 +194,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (dataEvento) {
         const partes = dataEvento.split("-");
-        dataFormatada = `${partes[2]}/${partes[1]}/${partes[0]}`;
+        dataFormatada =
+          `${partes[2]}/${partes[1]}/${partes[0]}`;
       }
 
       const mensagem =
@@ -215,7 +227,8 @@ Agradeço desde já pela atenção!
 
 *ARAÚJO FILMMS — Transformando momentos em memórias.*`;
 
-      const url = `https://wa.me/${telefone}?text=${encodeURIComponent(mensagem)}`;
+      const url =
+        `https://wa.me/${telefone}?text=${encodeURIComponent(mensagem)}`;
 
       const novaAba = window.open(url, "_blank");
 
