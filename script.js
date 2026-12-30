@@ -1,8 +1,31 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-  // CONFIGURAÇÃO DO WHATSAPP
   const telefone = "556281781050";
+
+  // ABERTURA CINEMATOGRÁFICA
+  const intro = document.getElementById("cinematicIntro");
+  const skipIntro = document.getElementById("introSkip");
+
+  function finalizarIntro() {
+    if (!intro || intro.classList.contains("finished")) return;
+
+    intro.classList.add("finished");
+    document.body.classList.remove("intro-active");
+  }
+
+  const prefereMovimentoReduzido =
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (prefereMovimentoReduzido) {
+    finalizarIntro();
+  } else {
+    setTimeout(finalizarIntro, 4400);
+  }
+
+  if (skipIntro) {
+    skipIntro.addEventListener("click", finalizarIntro);
+  }
 
   // MENU MOBILE
   const menuToggle = document.getElementById("menuToggle");
@@ -105,7 +128,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // SELECIONAR SERVIÇO E ABRIR FORMULÁRIO
+  // SELEÇÃO AUTOMÁTICA DO SERVIÇO
   const quoteButtons = document.querySelectorAll(".quote-btn");
   const serviceSelect = document.getElementById("servico");
   const quoteSection = document.getElementById("orcamento");
@@ -127,7 +150,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
       }
 
-      // Leva o foco ao campo do serviço
       if (serviceSelect) {
         setTimeout(() => {
           serviceSelect.focus({ preventScroll: true });
@@ -149,6 +171,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const servico = document.getElementById("servico").value;
       const dataEvento = document.getElementById("dataEvento").value;
       const localEvento = document.getElementById("localEvento").value.trim();
+      const tipoCobertura = document.getElementById("tipoCobertura").value;
       const detalhes = document.getElementById("detalhes").value.trim();
 
       if (!nome || !servico) {
@@ -156,7 +179,6 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      // Formata a data para o padrão brasileiro
       let dataFormatada = "Ainda não definida";
 
       if (dataEvento) {
@@ -164,7 +186,6 @@ document.addEventListener("DOMContentLoaded", () => {
         dataFormatada = `${partes[2]}/${partes[1]}/${partes[0]}`;
       }
 
-      // MENSAGEM PERSONALIZADA
       const mensagem =
 `✨ *SOLICITAÇÃO DE ORÇAMENTO*
 ━━━━━━━━━━━━━━━━━━━━
@@ -181,6 +202,7 @@ Gostaria de solicitar um orçamento e conhecer melhor os serviços de vocês.
 • Pacote: ${servico}
 • Data do evento: ${dataFormatada}
 • Local: ${localEvento || "A combinar"}
+• Cobertura: ${tipoCobertura}
 
 📝 *DETALHES DO PROJETO*
 ${detalhes || "Gostaria de conversar sobre os detalhes do serviço."}
@@ -195,22 +217,21 @@ Agradeço desde já pela atenção!
 
       const url = `https://wa.me/${telefone}?text=${encodeURIComponent(mensagem)}`;
 
-      // Abre o WhatsApp com a mensagem pronta
       const novaAba = window.open(url, "_blank");
 
-      // Caso o navegador bloqueie a nova aba
       if (!novaAba) {
         window.location.href = url;
       }
 
       if (formStatus) {
         formStatus.style.display = "block";
-        formStatus.textContent = "Sua mensagem foi preparada. Confira os dados e envie pelo WhatsApp.";
+        formStatus.textContent =
+          "Sua mensagem foi preparada. Confira os dados e envie pelo WhatsApp.";
       }
     });
   }
 
-  // ANIMAÇÕES DE ENTRADA AO ROLAR A PÁGINA
+  // ANIMAÇÕES AO ROLAR A PÁGINA
   const elementosReveal = document.querySelectorAll(".reveal");
 
   if ("IntersectionObserver" in window) {
